@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Bella Mares | Ap de Temporada</title>
     <!-- Font Awesome & Google Fonts -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -20,10 +20,10 @@
             --sand-gold: #f59e0b;
             --text-main: #1e293b;
             --text-muted: #64748b;
-            --glass-bg: rgba(255, 255, 255, 0.85);
-            --glass-border: rgba(255, 255, 255, 0.4);
-            --shadow-soft: 0 20px 40px -15px rgba(2, 132, 199, 0.15);
-            --shadow-hover: 0 25px 50px -12px rgba(2, 132, 199, 0.28);
+            --glass-bg: rgba(255, 255, 255, 0.88);
+            --glass-border: rgba(255, 255, 255, 0.5);
+            --shadow-soft: 0 15px 35px -10px rgba(2, 132, 199, 0.15);
+            --shadow-hover: 0 20px 40px -10px rgba(2, 132, 199, 0.28);
         }
 
         * {
@@ -37,16 +37,17 @@
         body {
             background: linear-gradient(135deg, #0f172a 0%, #0369a1 50%, #0284c7 100%);
             min-height: 100vh;
+            min-height: 100dvh; /* Suporte para barras dinâmicas em navegadores móbiles */
             display: flex;
             justify-content: center;
             align-items: center;
-            padding: 20px 15px;
+            padding: clamp(12px, 3vw, 24px);
             color: var(--text-main);
             position: relative;
             overflow-x: hidden;
         }
 
-        /* Ambient Wave & Particle Background Animation */
+        /* Background com Bolhas Animadas */
         .bg-bubbles {
             position: fixed;
             top: 0;
@@ -79,42 +80,46 @@
             }
         }
 
-        /* Container Card */
+        /* Container Principal */
         .container {
             width: 100%;
-            max-width: 480px;
+            max-width: 460px;
             background: var(--glass-bg);
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
             border: 1px solid var(--glass-border);
-            border-radius: 32px;
-            padding: 35px 25px;
-            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.25);
+            border-radius: clamp(20px, 5vw, 32px);
+            padding: clamp(24px, 5vw, 35px) clamp(16px, 4vw, 25px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
             position: relative;
             z-index: 10;
-            animation: containerAppear 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-            transform: translateY(30px);
+            animation: containerAppear 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
             opacity: 0;
+            margin: auto; /* Garante alinhamento central seguro na rolagem */
         }
 
         @keyframes containerAppear {
+            from {
+                transform: translateY(20px);
+                opacity: 0;
+            }
             to {
                 transform: translateY(0);
                 opacity: 1;
             }
         }
 
-        /* Header & Logo */
+        /* Cabeçalho e Logo */
         .header {
             text-align: center;
-            margin-bottom: 30px;
+            margin-bottom: clamp(20px, 4vw, 30px);
             position: relative;
         }
 
         .logo-wrapper {
-            width: 110px;
-            height: 110px;
-            margin: 0 auto 15px;
+            width: clamp(80px, 22vw, 110px);
+            height: clamp(80px, 22vw, 110px);
+            margin: 0 auto clamp(10px, 3vw, 15px);
             background: white;
             border-radius: 50%;
             display: flex;
@@ -123,7 +128,7 @@
             box-shadow: 0 12px 30px rgba(2, 132, 199, 0.2);
             position: relative;
             animation: pulseGlow 4s infinite ease-in-out;
-            padding: 12px;
+            padding: clamp(8px, 2vw, 12px);
             border: 3px solid var(--primary-light);
         }
 
@@ -140,21 +145,23 @@
 
         .header h1 {
             font-family: 'Playfair Display', serif;
-            font-size: 1.85rem;
+            font-size: clamp(1.4rem, 5vw, 1.85rem);
             color: var(--navy-deep);
             font-weight: 700;
             letter-spacing: -0.5px;
-            margin-bottom: 6px;
+            margin-bottom: 4px;
+            line-height: 1.2;
         }
 
         .header p {
-            font-size: 0.92rem;
+            font-size: clamp(0.82rem, 2.5vw, 0.92rem);
             color: var(--text-muted);
             font-weight: 500;
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 6px;
+            flex-wrap: wrap;
         }
 
         .header p i {
@@ -162,28 +169,29 @@
             font-size: 0.85rem;
         }
 
-        /* Feature Cards / Action Buttons */
+        /* Lista de Ações / Botoes */
         .actions-list {
             display: flex;
             flex-direction: column;
-            gap: 18px;
+            gap: clamp(12px, 3vw, 18px);
         }
 
         .action-card {
             background: white;
-            border-radius: 20px;
-            padding: 20px;
+            border-radius: clamp(14px, 3.5vw, 20px);
+            padding: clamp(14px, 3.5vw, 20px);
             display: flex;
             align-items: center;
             justify-content: space-between;
             text-decoration: none;
             color: var(--text-main);
             box-shadow: var(--shadow-soft);
-            transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-            border: 1.5px solid rgba(224, 242, 254, 0.6);
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            border: 1.5px solid rgba(224, 242, 254, 0.8);
             cursor: pointer;
             position: relative;
             overflow: hidden;
+            width: 100%;
         }
 
         .action-card::before {
@@ -202,7 +210,7 @@
         }
 
         .action-card:hover {
-            transform: translateY(-5px) scale(1.02);
+            transform: translateY(-3px) scale(1.01);
             box-shadow: var(--shadow-hover);
             border-color: var(--primary);
         }
@@ -214,69 +222,67 @@
         .card-left {
             display: flex;
             align-items: center;
-            gap: 16px;
+            gap: clamp(10px, 3vw, 16px);
+            min-width: 0; /* Evita quebra involuntária de flexbox */
         }
-		.icon-box insta-icon{
-		width:20px;
-		}
 
         .icon-box {
-            width: 52px;
-            height: 52px;
-            border-radius: 16px;
+            width: clamp(42px, 11vw, 52px);
+            height: clamp(42px, 11vw, 52px);
+            min-width: clamp(42px, 11vw, 52px);
+            border-radius: clamp(12px, 3vw, 16px);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.35rem;
+            font-size: clamp(1.1rem, 3vw, 1.35rem);
             transition: transform 0.3s ease;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            box-shadow: 0 6px 14px rgba(2, 132, 199, 0.25);
         }
 
         .action-card:hover .icon-box {
-            transform: rotate(8deg) scale(1.1);
+            transform: rotate(8deg) scale(1.08);
         }
 
-        /* Distinct Icon Styles */
-        .wifi-icon {
-            background: linear-gradient(135deg, #0284c7, #06b6d4);
-            color: white;
-            box-shadow: 0 8px 16px rgba(2, 132, 199, 0.3);
-        }
-
-        .insta-icon {
-            background: linear-gradient(135deg, #0284c7, #06b6d4);
-            color: white;
-            box-shadow: 0 8px 16px rgba(2, 132, 199, 0.35);
-        }
-        .guide-icon {
-            background: linear-gradient(135deg, #0284c7, #06b6d4);
-            color: white;
-            box-shadow: 0 8px 16px rgba(15, 23, 42, 0.3);
+        .card-info {
+            min-width: 0;
         }
 
         .card-info h3 {
-            font-size: 1.05rem;
+            font-size: clamp(0.95rem, 3vw, 1.05rem);
             font-weight: 700;
             color: var(--navy-deep);
-            margin-bottom: 3px;
+            margin-bottom: 2px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
         .card-info p {
-            font-size: 0.82rem;
+            font-size: clamp(0.75rem, 2.3vw, 0.82rem);
             color: var(--text-muted);
             font-weight: 500;
+            line-height: 1.3;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
         }
 
         .arrow-box {
-            width: 36px;
-            height: 36px;
+            width: clamp(30px, 8vw, 36px);
+            height: clamp(30px, 8vw, 36px);
+            min-width: clamp(30px, 8vw, 36px);
             border-radius: 50%;
             background: var(--sky-soft);
             color: var(--primary);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 0.9rem;
+            font-size: clamp(0.75rem, 2vw, 0.9rem);
             transition: all 0.3s ease;
+            margin-left: 8px;
         }
 
         .action-card:hover .arrow-box {
@@ -285,20 +291,21 @@
             transform: translateX(3px);
         }
 
-        /* Modal Popup Styles */
+        /* Modal Responsivo */
         .modal-overlay {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(15, 23, 42, 0.65);
+            background: rgba(15, 23, 42, 0.7);
             backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
             z-index: 100;
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 20px;
+            padding: 16px;
             opacity: 0;
             pointer-events: none;
             transition: all 0.35s ease;
@@ -311,15 +318,16 @@
 
         .modal-content {
             background: white;
-            border-radius: 28px;
-            padding: 30px 25px;
+            border-radius: clamp(20px, 5vw, 28px);
+            padding: clamp(20px, 5vw, 30px) clamp(16px, 4vw, 25px);
             width: 100%;
-            max-width: 400px;
+            max-width: 380px;
+            max-height: 90vh;
+            overflow-y: auto;
             text-align: center;
             box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
-            transform: scale(0.85) translateY(20px);
+            transform: scale(0.9) translateY(20px);
             transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-            position: relative;
         }
 
         .modal-overlay.active .modal-content {
@@ -327,63 +335,66 @@
         }
 
         .modal-header-icon {
-            width: 70px;
-            height: 70px;
+            width: clamp(56px, 15vw, 70px);
+            height: clamp(56px, 15vw, 70px);
             border-radius: 50%;
             background: var(--primary-light);
             color: var(--primary);
-            font-size: 2rem;
+            font-size: clamp(1.5rem, 5vw, 2rem);
             display: flex;
             align-items: center;
             justify-content: center;
-            margin: 0 auto 18px;
-            animation: bounceIn 0.6s ease;
+            margin: 0 auto 16px;
         }
 
         .modal-content h3 {
-            font-size: 1.3rem;
+            font-size: clamp(1.1rem, 4vw, 1.3rem);
             color: var(--navy-deep);
             margin-bottom: 8px;
             font-weight: 700;
         }
 
         .modal-content p {
-            font-size: 0.88rem;
+            font-size: clamp(0.8rem, 2.5vw, 0.88rem);
             color: var(--text-muted);
-            margin-bottom: 22px;
+            margin-bottom: 16px;
+            line-height: 1.4;
         }
 
         .password-box {
             background: #f8fafc;
             border: 2px dashed var(--primary);
-            border-radius: 16px;
-            padding: 16px;
+            border-radius: 14px;
+            padding: clamp(10px, 3vw, 14px);
             display: flex;
             align-items: center;
             justify-content: space-between;
-            margin-bottom: 22px;
+            gap: 8px;
+            margin-bottom: 20px;
         }
 
         .password-text {
             font-family: monospace;
-            font-size: 1.4rem;
+            font-size: clamp(1.1rem, 4vw, 1.4rem);
             font-weight: 800;
-            letter-spacing: 2px;
+            letter-spacing: 1.5px;
             color: var(--navy-deep);
+            word-break: break-all;
         }
 
         .btn-copy {
             background: var(--primary);
             color: white;
             border: none;
-            padding: 10px 16px;
-            border-radius: 12px;
+            padding: 10px 14px;
+            border-radius: 10px;
             font-weight: 600;
-            font-size: 0.85rem;
+            font-size: 0.82rem;
             cursor: pointer;
             display: flex;
             align-items: center;
             gap: 6px;
+            white-space: nowrap;
             transition: background 0.2s ease;
         }
 
@@ -396,10 +407,10 @@
             color: var(--text-main);
             border: none;
             width: 100%;
-            padding: 14px;
-            border-radius: 14px;
+            padding: 12px;
+            border-radius: 12px;
             font-weight: 700;
-            font-size: 0.95rem;
+            font-size: 0.9rem;
             cursor: pointer;
             transition: background 0.2s ease;
         }
@@ -408,17 +419,17 @@
             background: #cbd5e1;
         }
 
-        /* Toast notification */
+        /* Toast Notification */
         .toast {
             position: fixed;
-            bottom: 30px;
+            bottom: clamp(16px, 4vw, 30px);
             left: 50%;
             transform: translateX(-50%) translateY(100px);
             background: #0f172a;
             color: white;
-            padding: 12px 24px;
+            padding: 10px 20px;
             border-radius: 30px;
-            font-size: 0.88rem;
+            font-size: 0.85rem;
             font-weight: 600;
             display: flex;
             align-items: center;
@@ -426,61 +437,93 @@
             box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
             z-index: 200;
             transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            width: max-content;
+            max-width: 90vw;
         }
 
         .toast.show {
             transform: translateX(-50%) translateY(0);
         }
 
-        /* Footer */
+        /* Rodapé */
         .footer {
             text-align: center;
-            margin-top: 30px;
-            padding-top: 20px;
+            margin-top: clamp(20px, 4vw, 30px);
+            padding-top: 16px;
             border-top: 1px solid rgba(0, 0, 0, 0.06);
             color: var(--text-muted);
-            font-size: 0.8rem;
+            font-size: clamp(0.75rem, 2.2vw, 0.8rem);
         }
 
         .footer i {
             color: #55a9e7;
         }
 
-        /* Staggered load anfzmations for buttons */
+        /* Animações dos Botoes */
         .action-card:nth-child(1) { animation: cardSlide 0.6s ease forwards 0.2s; opacity: 0; }
         .action-card:nth-child(2) { animation: cardSlide 0.6s ease forwards 0.35s; opacity: 0; }
         .action-card:nth-child(3) { animation: cardSlide 0.6s ease forwards 0.5s; opacity: 0; }
 
         @keyframes cardSlide {
-            from { opacity: 0; transform: translateY(20px); }
+            from { opacity: 0; transform: translateY(15px); }
             to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Otimizações de Tela Ultra-Pequena (< 360px) */
+        @media (max-width: 360px) {
+            .card-info p {
+                display: none; /* Oculta descrições longas em celulares extremamente pequenos */
+            }
+            .card-info h3 {
+                margin-bottom: 0;
+            }
+        }
+
+        /* Otimização para Telas Curtas / Modo Paisagem na Tela do Celular */
+        @media (max-height: 680px) {
+            .header {
+                margin-bottom: 12px;
+            }
+            .logo-wrapper {
+                width: 65px;
+                height: 65px;
+                margin-bottom: 6px;
+            }
+            .container {
+                padding: 16px;
+            }
+            .actions-list {
+                gap: 10px;
+            }
+            .action-card {
+                padding: 10px 14px;
+            }
         }
     </style>
 </head>
 <body>
 
-    <!-- Ambient background bubbles -->
+    <!-- Bolhas animadas de fundo -->
     <div class="bg-bubbles" id="bubbles"></div>
 
-    <!-- Main Container -->
+    <!-- Container Principal -->
     <div class="container">
-        <!-- Header -->
+        <!-- Cabeçalho -->
         <header class="header">
             <div class="logo-wrapper">
-                <!-- Embedded SVG Logo reconstructed from Bella Mares brand SVG -->
                 <img class="logo-svg" src="imagens/Logo%20bella%20mares.svg" alt="Logo Bella Mares">
             </div>
             <h1>Bella Mares</h1>
-			<p>Seja Bem-Vindo! <br></p>
+            <p>Seja Bem-Vindo!</p>
             <p><i class="fa-solid fa-location-dot"></i> Seu refúgio perfeito na praia</p>
         </header>
 
-        <!-- Topic Buttons / Actions -->
+        <!-- Lista de Botoes -->
         <div class="actions-list">
-            <!-- 1. Wi-Fi Password -->
+            <!-- 1. Senha do Wi-Fi -->
             <div class="action-card" onclick="openWifiModal()">
                 <div class="card-left">
-                    <div class="icon-box wifi-icon">
+                    <div class="icon-box">
                         <i class="fa-solid fa-wifi"></i>
                     </div>
                     <div class="card-info">
@@ -493,10 +536,10 @@
                 </div>
             </div>
 
-            <!-- 2. Instagram Link -->
+            <!-- 2. Instagram -->
             <a href="https://www.instagram.com/bellamares__apto/" target="_blank" rel="noopener" class="action-card">
                 <div class="card-left">
-                    <div class="icon-box insta-icon">
+                    <div class="icon-box">
                         <i class="fa-brands fa-instagram"></i>
                     </div>
                     <div class="card-info">
@@ -509,10 +552,10 @@
                 </div>
             </a>
 
-            <!-- 3. Visitor Guide PDF -->
-            <a href="pdf/guiadohospede.pdf" target="_blank" class="action-card" onclick="checkPdf(event, this)">
+            <!-- 3. Guia do Hóspede -->
+            <a href="pdf/guiadohospede.pdf" target="_blank" class="action-card">
                 <div class="card-left">
-                    <div class="icon-box guide-icon">
+                    <div class="icon-box">
                         <i class="fa-solid fa-book-open"></i>
                     </div>
                     <div class="card-info">
@@ -526,13 +569,13 @@
             </a>
         </div>
 
-        <!-- Footer -->
+        <!-- Rodapé -->
         <footer class="footer">
             <p>Desejamos uma excelente estadia! <i class="fa-solid fa-heart"></i></p>
         </footer>
     </div>
 
-    <!-- Wi-Fi Modal -->
+    <!-- Modal Wi-Fi -->
     <div class="modal-overlay" id="wifiModal">
         <div class="modal-content">
             <div class="modal-header-icon">
@@ -540,7 +583,7 @@
             </div>
             <h3>Conexão Wi-Fi</h3>
             <p>Toque no botão para copiar a senha da rede do apartamento:</p>
-            <p>Nome da rede: BellaMares</p>
+            <p><strong>Rede:</strong> BellaMares</p>
             
             <div class="password-box">
                 <span class="password-text" id="wifiPassword">28404098</span>
@@ -553,21 +596,21 @@
         </div>
     </div>
 
-    <!-- Toast Notification -->
+    <!-- Notificação Toast -->
     <div class="toast" id="toast">
         <i class="fa-solid fa-circle-check" style="color: #4ade80;"></i>
         <span>Senha copiada com sucesso!</span>
     </div>
 
     <script>
-        // Create dynamic floating background bubbles
+        // Criar bolhas dinâmicas
         const bubblesContainer = document.getElementById('bubbles');
-        const bubbleCount = 12;
+        const bubbleCount = 10;
 
         for (let i = 0; i < bubbleCount; i++) {
             const bubble = document.createElement('div');
             bubble.classList.add('bubble');
-            const size = Math.random() * 60 + 20;
+            const size = Math.random() * 50 + 20;
             bubble.style.width = `${size}px`;
             bubble.style.height = `${size}px`;
             bubble.style.left = `${Math.random() * 100}%`;
@@ -576,7 +619,7 @@
             bubblesContainer.appendChild(bubble);
         }
 
-        // Modal Functions
+        // Funções do Modal
         function openWifiModal() {
             document.getElementById('wifiModal').classList.add('active');
         }
@@ -585,28 +628,32 @@
             document.getElementById('wifiModal').classList.remove('active');
         }
 
-        // Close modal when clicking outside content
         document.getElementById('wifiModal').addEventListener('click', function(e) {
             if (e.target === this) {
                 closeWifiModal();
             }
         });
 
-        // Copy Password to Clipboard
+        // Copiar senha com fallback seguro
         function copyPassword() {
             const password = document.getElementById('wifiPassword').innerText;
-            navigator.clipboard.writeText(password).then(() => {
-                showToast();
-            }).catch(err => {
-                // Fallback for older devices/browsers
-                const input = document.createElement('input');
-                input.value = password;
-                document.body.appendChild(input);
-                input.select();
-                document.execCommand('copy');
-                document.body.removeChild(input);
-                showToast();
-            });
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(password).then(() => {
+                    showToast();
+                }).catch(() => fallbackCopy(password));
+            } else {
+                fallbackCopy(password);
+            }
+        }
+
+        function fallbackCopy(text) {
+            const input = document.createElement('input');
+            input.value = text;
+            document.body.appendChild(input);
+            input.select();
+            document.execCommand('copy');
+            document.body.removeChild(input);
+            showToast();
         }
 
         function showToast() {
@@ -615,11 +662,6 @@
             setTimeout(() => {
                 toast.classList.remove('show');
             }, 3000);
-        }
-
-        // Check PDF click (if PDF file doesn't exist yet, show friendly alert)
-        function checkPdf(event, el) {
-            // Optional preview fallback check
         }
     </script>
 </body>
