@@ -3,666 +3,186 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Bella Mares | Ap de Temporada</title>
-    <!-- Font Awesome & Google Fonts -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
-    
+    <meta name="theme-color" content="#0369a1">
+    <meta name="description" content="Seu refúgio na praia. Acesse o Wi-Fi, acompanhe o Instagram e consulte o guia do hóspede do Bella Mares.">
+    <title>Bella Mares | Seu refúgio na praia</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
     <style>
-        :root {
-            --primary: #0284c7;
-            --primary-dark: #0369a1;
-            --primary-light: #e0f2fe;
-            --accent: #06b6d4;
-            --navy-deep: #0f172a;
-            --ocean-blue: #1d7fbf;
-            --sky-soft: #f0f9ff;
-            --sand-gold: #f59e0b;
-            --text-main: #1e293b;
-            --text-muted: #64748b;
-            --glass-bg: rgba(255, 255, 255, 0.88);
-            --glass-border: rgba(255, 255, 255, 0.5);
-            --shadow-soft: 0 15px 35px -10px rgba(2, 132, 199, 0.15);
-            --shadow-hover: 0 20px 40px -10px rgba(2, 132, 199, 0.28);
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            -webkit-tap-highlight-color: transparent;
-        }
-
-        body {
-            background: linear-gradient(135deg, #0f172a 0%, #0369a1 50%, #0284c7 100%);
-            min-height: 100vh;
-            min-height: 100dvh; /* Suporte para barras dinâmicas em navegadores móbiles */
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: clamp(12px, 3vw, 24px);
-            color: var(--text-main);
-            position: relative;
-            overflow-x: hidden;
-        }
-
-        /* Background com Bolhas Animadas */
-        .bg-bubbles {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 0;
-            pointer-events: none;
-            overflow: hidden;
-        }
-
-        .bubble {
-            position: absolute;
-            bottom: -100px;
-            background: rgba(255, 255, 255, 0.12);
-            border-radius: 50%;
-            animation: floatUp 12s infinite ease-in-out;
-            backdrop-filter: blur(2px);
-        }
-
-        @keyframes floatUp {
-            0% {
-                transform: translateY(0) scale(1) rotate(0deg);
-                opacity: 0;
-            }
-            20% { opacity: 0.6; }
-            100% {
-                transform: translateY(-110vh) scale(1.3) rotate(360deg);
-                opacity: 0;
-            }
-        }
-
-        /* Container Principal */
-        .container {
-            width: 100%;
-            max-width: 460px;
-            background: var(--glass-bg);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid var(--glass-border);
-            border-radius: clamp(20px, 5vw, 32px);
-            padding: clamp(24px, 5vw, 35px) clamp(16px, 4vw, 25px);
-            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
-            position: relative;
-            z-index: 10;
-            animation: containerAppear 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-            opacity: 0;
-            margin: auto; /* Garante alinhamento central seguro na rolagem */
-        }
-
-        @keyframes containerAppear {
-            from {
-                transform: translateY(20px);
-                opacity: 0;
-            }
-            to {
-                transform: translateY(0);
-                opacity: 1;
-            }
-        }
-
-        /* Cabeçalho e Logo */
-        .header {
-            text-align: center;
-            margin-bottom: clamp(20px, 4vw, 30px);
-            position: relative;
-        }
-
-        .logo-wrapper {
-            width: clamp(80px, 22vw, 110px);
-            height: clamp(80px, 22vw, 110px);
-            margin: 0 auto clamp(10px, 3vw, 15px);
-            background: white;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 12px 30px rgba(2, 132, 199, 0.2);
-            position: relative;
-            animation: pulseGlow 4s infinite ease-in-out;
-            padding: clamp(8px, 2vw, 12px);
-            border: 3px solid var(--primary-light);
-        }
-
-        @keyframes pulseGlow {
-            0%, 100% { box-shadow: 0 12px 30px rgba(2, 132, 199, 0.2); transform: scale(1); }
-            50% { box-shadow: 0 18px 40px rgba(6, 182, 212, 0.4); transform: scale(1.03); }
-        }
-
-        .logo-svg {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-        }
-
-        .header h1 {
-            font-family: 'Playfair Display', serif;
-            font-size: clamp(1.4rem, 5vw, 1.85rem);
-            color: var(--navy-deep);
-            font-weight: 700;
-            letter-spacing: -0.5px;
-            margin-bottom: 4px;
-            line-height: 1.2;
-        }
-
-        .header p {
-            font-size: clamp(0.82rem, 2.5vw, 0.92rem);
-            color: var(--text-muted);
-            font-weight: 500;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            flex-wrap: wrap;
-        }
-
-        .header p i {
-            color: var(--primary);
-            font-size: 0.85rem;
-        }
-
-        /* Lista de Ações / Botoes */
-        .actions-list {
-            display: flex;
-            flex-direction: column;
-            gap: clamp(12px, 3vw, 18px);
-        }
-
-        .action-card {
-            background: white;
-            border-radius: clamp(14px, 3.5vw, 20px);
-            padding: clamp(14px, 3.5vw, 20px);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            text-decoration: none;
-            color: var(--text-main);
-            box-shadow: var(--shadow-soft);
-            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-            border: 1.5px solid rgba(224, 242, 254, 0.8);
-            cursor: pointer;
-            position: relative;
-            overflow: hidden;
-            width: 100%;
-        }
-
-        .action-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent);
-            transition: left 0.6s ease;
-        }
-
-        .action-card:hover::before {
-            left: 100%;
-        }
-
-        .action-card:hover {
-            transform: translateY(-3px) scale(1.01);
-            box-shadow: var(--shadow-hover);
-            border-color: var(--primary);
-        }
-
-        .action-card:active {
-            transform: translateY(-1px) scale(0.99);
-        }
-
-        .card-left {
-            display: flex;
-            align-items: center;
-            gap: clamp(10px, 3vw, 16px);
-            min-width: 0; /* Evita quebra involuntária de flexbox */
-        }
-
-        .icon-box {
-            width: clamp(42px, 11vw, 52px);
-            height: clamp(42px, 11vw, 52px);
-            min-width: clamp(42px, 11vw, 52px);
-            border-radius: clamp(12px, 3vw, 16px);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: clamp(1.1rem, 3vw, 1.35rem);
-            transition: transform 0.3s ease;
-            background: linear-gradient(135deg, var(--primary), var(--accent));
-            color: white;
-            box-shadow: 0 6px 14px rgba(2, 132, 199, 0.25);
-        }
-
-        .action-card:hover .icon-box {
-            transform: rotate(8deg) scale(1.08);
-        }
-
-        .card-info {
-            min-width: 0;
-        }
-
-        .card-info h3 {
-            font-size: clamp(0.95rem, 3vw, 1.05rem);
-            font-weight: 700;
-            color: var(--navy-deep);
-            margin-bottom: 2px;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        .card-info p {
-            font-size: clamp(0.75rem, 2.3vw, 0.82rem);
-            color: var(--text-muted);
-            font-weight: 500;
-            line-height: 1.3;
-            display: -webkit-box;
-            -webkit-line-clamp: 2;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-        }
-
-        .arrow-box {
-            width: clamp(30px, 8vw, 36px);
-            height: clamp(30px, 8vw, 36px);
-            min-width: clamp(30px, 8vw, 36px);
-            border-radius: 50%;
-            background: var(--sky-soft);
-            color: var(--primary);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: clamp(0.75rem, 2vw, 0.9rem);
-            transition: all 0.3s ease;
-            margin-left: 8px;
-        }
-
-        .action-card:hover .arrow-box {
-            background: var(--primary);
-            color: white;
-            transform: translateX(3px);
-        }
-
-        /* Modal Responsivo */
-        .modal-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(15, 23, 42, 0.7);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            z-index: 100;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 16px;
-            opacity: 0;
-            pointer-events: none;
-            transition: all 0.35s ease;
-        }
-
-        .modal-overlay.active {
-            opacity: 1;
-            pointer-events: auto;
-        }
-
-        .modal-content {
-            background: white;
-            border-radius: clamp(20px, 5vw, 28px);
-            padding: clamp(20px, 5vw, 30px) clamp(16px, 4vw, 25px);
-            width: 100%;
-            max-width: 380px;
-            max-height: 90vh;
-            overflow-y: auto;
-            text-align: center;
-            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
-            transform: scale(0.9) translateY(20px);
-            transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-        }
-
-        .modal-overlay.active .modal-content {
-            transform: scale(1) translateY(0);
-        }
-
-        .modal-header-icon {
-            width: clamp(56px, 15vw, 70px);
-            height: clamp(56px, 15vw, 70px);
-            border-radius: 50%;
-            background: var(--primary-light);
-            color: var(--primary);
-            font-size: clamp(1.5rem, 5vw, 2rem);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 16px;
-        }
-
-        .modal-content h3 {
-            font-size: clamp(1.1rem, 4vw, 1.3rem);
-            color: var(--navy-deep);
-            margin-bottom: 8px;
-            font-weight: 700;
-        }
-
-        .modal-content p {
-            font-size: clamp(0.8rem, 2.5vw, 0.88rem);
-            color: var(--text-muted);
-            margin-bottom: 16px;
-            line-height: 1.4;
-        }
-
-        .password-box {
-            background: #f8fafc;
-            border: 2px dashed var(--primary);
-            border-radius: 14px;
-            padding: clamp(10px, 3vw, 14px);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            margin-bottom: 20px;
-        }
-
-        .password-text {
-            font-family: monospace;
-            font-size: clamp(1.1rem, 4vw, 1.4rem);
-            font-weight: 800;
-            letter-spacing: 1.5px;
-            color: var(--navy-deep);
-            word-break: break-all;
-        }
-
-        .btn-copy {
-            background: var(--primary);
-            color: white;
-            border: none;
-            padding: 10px 14px;
-            border-radius: 10px;
-            font-weight: 600;
-            font-size: 0.82rem;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            white-space: nowrap;
-            transition: background 0.2s ease;
-        }
-
-        .btn-copy:hover {
-            background: var(--primary-dark);
-        }
-
-        .btn-close {
-            background: #e2e8f0;
-            color: var(--text-main);
-            border: none;
-            width: 100%;
-            padding: 12px;
-            border-radius: 12px;
-            font-weight: 700;
-            font-size: 0.9rem;
-            cursor: pointer;
-            transition: background 0.2s ease;
-        }
-
-        .btn-close:hover {
-            background: #cbd5e1;
-        }
-
-        /* Toast Notification */
-        .toast {
-            position: fixed;
-            bottom: clamp(16px, 4vw, 30px);
-            left: 50%;
-            transform: translateX(-50%) translateY(100px);
-            background: #0f172a;
-            color: white;
-            padding: 10px 20px;
-            border-radius: 30px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
-            z-index: 200;
-            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            width: max-content;
-            max-width: 90vw;
-        }
-
-        .toast.show {
-            transform: translateX(-50%) translateY(0);
-        }
-
-        /* Rodapé */
-        .footer {
-            text-align: center;
-            margin-top: clamp(20px, 4vw, 30px);
-            padding-top: 16px;
-            border-top: 1px solid rgba(0, 0, 0, 0.06);
-            color: var(--text-muted);
-            font-size: clamp(0.75rem, 2.2vw, 0.8rem);
-        }
-
-        .footer i {
-            color: #55a9e7;
-        }
-
-        /* Animações dos Botoes */
-        .action-card:nth-child(1) { animation: cardSlide 0.6s ease forwards 0.2s; opacity: 0; }
-        .action-card:nth-child(2) { animation: cardSlide 0.6s ease forwards 0.35s; opacity: 0; }
-        .action-card:nth-child(3) { animation: cardSlide 0.6s ease forwards 0.5s; opacity: 0; }
-
-        @keyframes cardSlide {
-            from { opacity: 0; transform: translateY(15px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* Otimizações de Tela Ultra-Pequena (< 360px) */
-        @media (max-width: 360px) {
-            .card-info p {
-                display: none; /* Oculta descrições longas em celulares extremamente pequenos */
-            }
-            .card-info h3 {
-                margin-bottom: 0;
-            }
-        }
-
-        /* Otimização para Telas Curtas / Modo Paisagem na Tela do Celular */
-        @media (max-height: 680px) {
-            .header {
-                margin-bottom: 12px;
-            }
-            .logo-wrapper {
-                width: 65px;
-                height: 65px;
-                margin-bottom: 6px;
-            }
-            .container {
-                padding: 16px;
-            }
-            .actions-list {
-                gap: 10px;
-            }
-            .action-card {
-                padding: 10px 14px;
-            }
-        }
+        :root { --primary:#0284c7; --primary-dark:#0369a1; --primary-light:#e0f2fe; --accent:#06b6d4; --navy:#0f172a; --ocean:#1d7fbf; --sky:#f0f9ff; --gold:#f59e0b; --text:#1e293b; --muted:#64748b; }
+        * { box-sizing:border-box; }
+        body { margin:0; min-height:100vh; min-height:100dvh; color:var(--text); font-family:'Plus Jakarta Sans',sans-serif; background:var(--sky); padding:40px 20px 24px; }
+        button,a { -webkit-tap-highlight-color:transparent; }
+        button { font:inherit; cursor:pointer; }
+        a { color:inherit; }
+        :focus-visible { outline:3px solid var(--primary); outline-offset:5px; }
+        .ambient { position:fixed; inset:0; overflow:hidden; pointer-events:none; z-index:-1; background:radial-gradient(ellipse at 0 15%,#e0f2fe 0,transparent 55%),radial-gradient(ellipse at 100% 90%,#ccecf5 0,transparent 55%); }
+        .ambient::before,.ambient::after { content:''; position:absolute; width:600px; height:600px; border:1px solid #0284c715; border-radius:50%; }
+        .ambient::before { top:-250px; right:-280px; box-shadow:0 0 0 65px #0284c706,0 0 0 130px #0284c705; }
+        .ambient::after { bottom:-370px; left:-300px; box-shadow:0 0 0 65px #0284c706,0 0 0 130px #0284c705; }
+        .page { width:100%; max-width:510px; margin:auto; }
+        .topline { display:flex; align-items:center; justify-content:space-between; padding:0 7px 17px; color:var(--primary-dark); font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; }
+        .topline span:last-child { display:flex; align-items:center; gap:7px; letter-spacing:1.1px; }
+        .small-sun { color:var(--ocean); width:17px; height:17px; }
+        .shell { background:#fff; border:1px solid #fff; border-radius:30px; overflow:hidden; box-shadow:0 24px 75px -30px #0369a13d; animation:arrive .8s ease both; }
+        .hero { position:relative; isolation:isolate; overflow:hidden; text-align:center; color:white; background:linear-gradient(140deg,var(--navy) -55%,var(--primary-dark) 48%,var(--primary) 100%); padding:29px 24px 67px; }
+        .hero::before { content:''; position:absolute; width:320px; height:320px; border:1px solid #ffffff15; border-radius:50%; top:-160px; right:-160px; box-shadow:0 0 0 40px #ffffff05,0 0 0 80px #ffffff04; z-index:-1; }
+        .logo { display:block; width:91px; height:91px; margin:0 auto 19px; padding:5px; background:#fff; border-radius:50%; outline:1px solid #ffffff45; outline-offset:6px; box-shadow:0 8px 24px #0f172a20; }
+        .eyebrow { margin:0 0 10px; color:#e0f2fe; font-size:9px; font-weight:600; letter-spacing:3px; text-transform:uppercase; }
+        h1 { font-family:'Playfair Display',Georgia,serif; font-size:49px; line-height:1.12; font-weight:600; letter-spacing:-1.8px; margin:0; }
+        .tagline { margin:12px 0 0; color:#e0f2fe; font-size:12px; letter-spacing:.3px; }
+        .hero-spark { position:absolute; top:61px; left:49px; width:21px; height:21px; color:#e0f2fe; animation:drift 6s ease-in-out infinite alternate; }
+        .hero-spark.second { width:12px; right:52px; top:160px; left:auto; animation-delay:-3s; opacity:.6; }
+        .waves { width:200%; height:60px; position:absolute; bottom:-1px; left:0; pointer-events:none; }
+        .wave-back { animation:tide 15s linear infinite; opacity:.23; bottom:8px; }
+        .wave-front { animation:tide 21s linear infinite reverse; }
+        .content { padding:21px 27px 25px; }
+        .welcome { display:flex; align-items:center; justify-content:space-between; gap:14px; margin-bottom:22px; }
+        .welcome h2 { font-family:'Playfair Display',Georgia,serif; font-size:25px; font-weight:600; margin:0 0 6px; letter-spacing:-.5px; }
+        .welcome p { margin:0; color:var(--muted); font-size:11px; line-height:1.6; }
+        .welcome-icon { width:38px; height:38px; flex-shrink:0; padding:9px; border-radius:50%; color:var(--primary); background:var(--sky); }
+        .section-label { display:flex; align-items:center; gap:12px; font-size:9px; font-weight:700; letter-spacing:1.8px; color:var(--muted); margin:0 0 12px; }
+        .section-label::after { content:''; height:1px; flex:1; background:var(--primary-light); }
+        .actions { display:grid; gap:11px; }
+        .action { position:relative; display:flex; align-items:center; gap:14px; width:100%; text-align:left; text-decoration:none; padding:18px 17px; border:1px solid #dfeef7; border-radius:17px; color:var(--text); background:#fff; transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease; animation:arrive .65s ease backwards; }
+        .action:nth-child(1) { animation-delay:.15s; }
+        .action:nth-child(2) { animation-delay:.25s; }
+        .action:nth-child(3) { animation-delay:.35s; }
+        .action.featured { background:linear-gradient(115deg,var(--primary-dark),var(--primary)); border-color:transparent; color:#fff; box-shadow:0 7px 16px #0284c71c; }
+        .icon { width:44px; height:44px; flex:0 0 44px; display:grid; place-items:center; border-radius:13px; color:var(--primary); background:var(--sky); transition:transform .3s ease; }
+        .icon svg { width:22px; height:22px; }
+        .featured .icon { color:#fff; background:#ffffff1a; border:1px solid #ffffff25; }
+        .action-text { min-width:0; flex:1; }
+        .action-title { display:block; font-size:13px; font-weight:700; line-height:1.5; }
+        .action-description { display:block; color:var(--muted); font-size:10px; line-height:1.6; margin-top:3px; overflow-wrap:anywhere; }
+        .featured .action-description { color:#e0f2fe; }
+        .arrow { width:17px; height:17px; flex-shrink:0; color:var(--primary); transition:transform .25s ease; }
+        .featured .arrow { color:#fff; }
+        @media (hover:hover) { .action:hover { transform:translateY(-3px); border-color:var(--primary); box-shadow:0 10px 24px #0284c719; } .action:hover .icon { transform:rotate(-6deg); } .action:hover .arrow { transform:translate(2px,-2px); } }
+        .action:active { transform:scale(.985); }
+        .closing { margin:22px 0 0; padding-top:19px; border-top:1px solid #edf4f8; text-align:center; color:var(--muted); font-size:10px; line-height:1.8; }
+        .closing svg { width:12px; height:12px; vertical-align:-2px; margin-right:4px; color:var(--ocean); }
+        .footer { padding:20px 0 0; text-align:center; font-size:9px; color:var(--primary-dark); letter-spacing:1.8px; text-transform:uppercase; }
+        .footer span { margin:0 8px; opacity:.45; }
+        .svg-library { position:absolute; width:0; height:0; overflow:hidden; }
+        dialog { width:calc(100% - 32px); max-width:380px; max-height:calc(100dvh - 32px); padding:29px 24px 24px; border:1px solid var(--primary-light); border-radius:24px; color:var(--text); box-shadow:0 24px 80px #0f172a40; text-align:center; }
+        dialog[open] { animation:arrive .25s ease both; }
+        dialog::backdrop { background:#0f172a99; backdrop-filter:blur(6px); }
+        body:has(dialog[open]) { overflow:hidden; }
+        .modal-icon { margin:0 auto 17px; width:56px; height:56px; }
+        dialog h2 { font-family:'Playfair Display',Georgia,serif; font-size:27px; margin:0 0 10px; }
+        dialog p { font-size:12px; color:var(--muted); line-height:1.7; }
+        .network { background:var(--sky); border-radius:10px; padding:10px; }
+        .password-box { display:flex; align-items:center; justify-content:space-between; gap:8px; border:1px dashed var(--primary); border-radius:12px; padding:12px; margin:18px 0; }
+        .password-text { font-family:monospace; font-size:22px; letter-spacing:1px; user-select:all; }
+        .btn-copy { display:flex; align-items:center; gap:6px; background:var(--primary-dark); color:white; border:0; border-radius:8px; padding:12px; font-size:11px; }
+        .btn-copy svg { width:15px; height:15px; }
+        .btn-close { width:100%; border:0; border-radius:10px; background:var(--primary-light); color:var(--primary-dark); padding:13px; font-size:12px; font-weight:700; }
+        .copy-status { min-height:21px; margin:0 0 12px; }
+        @keyframes arrive { from { opacity:0; transform:translateY(17px); } to { opacity:1; transform:translateY(0); } }
+        @keyframes tide { to { transform:translateX(-50%); } }
+        @keyframes drift { to { transform:translateY(-9px) rotate(15deg); } }
+        @media (max-width:540px) { body { padding:21px 16px; } .shell { border-radius:25px; } .hero { padding-top:28px; } .content { padding:19px 21px 23px; } }
+        @media (max-width:360px) { body { padding:16px 10px; } .content { padding-inline:16px; } .action { padding:15px 12px; gap:10px; } h1 { font-size:43px; } .topline { font-size:9px; letter-spacing:1px; } .password-box { padding:9px; } }
+        @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none !important; transition:none !important; } }
     </style>
 </head>
 <body>
-
-    <!-- Bolhas animadas de fundo -->
-    <div class="bg-bubbles" id="bubbles"></div>
-
-    <!-- Container Principal -->
-    <div class="container">
-        <!-- Cabeçalho -->
-        <header class="header">
-            <div class="logo-wrapper">
-                <img class="logo-svg" src="imagens/Logo%20bella%20mares.svg" alt="Logo Bella Mares">
-            </div>
-            <h1>Bella Mares</h1>
-            <p>Seja Bem-Vindo!</p>
-            <p><i class="fa-solid fa-location-dot"></i> Seu refúgio perfeito na praia</p>
-        </header>
-
-        <!-- Lista de Botoes -->
-        <div class="actions-list">
-            <!-- 1. Senha do Wi-Fi -->
-            <div class="action-card" onclick="openWifiModal()">
-                <div class="card-left">
-                    <div class="icon-box">
-                        <i class="fa-solid fa-wifi"></i>
-                    </div>
-                    <div class="card-info">
-                        <h3>Senha do Wi-Fi</h3>
-                        <p>Conecte-se à nossa rede de alta velocidade</p>
-                    </div>
-                </div>
-                <div class="arrow-box">
-                    <i class="fa-solid fa-key"></i>
-                </div>
-            </div>
-
-            <!-- 2. Instagram -->
-            <a href="https://www.instagram.com/bellamares__apto/" target="_blank" rel="noopener" class="action-card">
-                <div class="card-left">
-                    <div class="icon-box">
-                        <i class="fa-brands fa-instagram"></i>
-                    </div>
-                    <div class="card-info">
-                        <h3>Instagram</h3>
-                        <p>@bellamares__apto • Marque-nos em suas fotos!</p>
-                    </div>
-                </div>
-                <div class="arrow-box">
-                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                </div>
-            </a>
-
-            <!-- 3. Guia do Hóspede -->
-            <a href="pdf/guiadohospede.pdf" target="_blank" class="action-card">
-                <div class="card-left">
-                    <div class="icon-box">
-                        <i class="fa-solid fa-book-open"></i>
-                    </div>
-                    <div class="card-info">
-                        <h3>Guia do Hóspede</h3>
-                        <p>Regras do apê, dicas locais e uso da casa</p>
-                    </div>
-                </div>
-                <div class="arrow-box">
-                    <i class="fa-solid fa-file-pdf"></i>
-                </div>
-            </a>
+    <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+        <symbol id="wifi" viewBox="0 0 24 24"><path d="M2 8.5a16 16 0 0 1 20 0M5 12a11 11 0 0 1 14 0m-11 3.5a6 6 0 0 1 8 0"/><circle cx="12" cy="19" r=".8" fill="currentColor" stroke="none"/></symbol>
+        <symbol id="instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></symbol>
+        <symbol id="book" viewBox="0 0 24 24"><path d="M12 5c-3-2-6-2-10-1v15c4-1 7-1 10 1 3-2 6-2 10-1V4c-4-1-7-1-10 1Zm0 0v15"/></symbol>
+        <symbol id="arrow" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+        <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+        <symbol id="spark" viewBox="0 0 24 24"><path d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5Z"/></symbol>
+        <symbol id="heart" viewBox="0 0 24 24"><path d="M20.5 5.5a5 5 0 0 0-7 0L12 7l-1.5-1.5a5 5 0 0 0-7 7L12 21l8.5-8.5a5 5 0 0 0 0-7Z"/></symbol>
+        <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></symbol>
+    </defs></svg>
+    <div class="ambient" aria-hidden="true"></div>
+    <main class="page">
+        <div class="topline"><span>Apartamento de temporada</span><span><svg class="small-sun" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><use href="#sun"/></svg> Sol, mar & paz</span></div>
+        <div class="shell">
+            <header class="hero">
+                <svg class="hero-spark" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><use href="#spark"/></svg>
+                <svg class="hero-spark second" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><use href="#spark"/></svg>
+                <img class="logo" src="imagens/Logo%20bella%20mares.svg" alt="Logo Bella Mares" width="91" height="91">
+                <p class="eyebrow">Desacelere. Você chegou.</p>
+                <h1>Bella Mares</h1>
+                <p class="tagline">Seu refúgio perfeito na praia.</p>
+                <svg class="waves wave-back" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30Q125 0 250 30T500 30T750 30T1000 30V60H0Z" fill="#e0f2fe"/></svg>
+                <svg class="waves wave-front" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30Q125 0 250 30T500 30T750 30T1000 30V60H0Z" fill="white"/></svg>
+            </header>
+            <section class="content" aria-labelledby="welcome-title">
+                <div class="welcome"><div><h2>Sinta-se em casa.</h2><p>Tudo para aproveitar a sua estadia, em um só lugar.</p></div><svg class="welcome-icon" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><use href="#sun"/></svg></div>
+                <p class="section-label">SUA ESTADIA COMEÇA AQUI</p>
+                <nav class="actions" aria-label="Acessos do hóspede">
+                    <button type="button" class="action featured" id="openWifi" aria-haspopup="dialog" aria-controls="wifiModal">
+                        <span class="icon"><svg fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><use href="#wifi"/></svg></span>
+                        <span class="action-text"><span class="action-title">Conecte-se ao Wi-Fi</span><span class="action-description">Sua conexão para os dias de descanso</span></span>
+                        <svg class="arrow" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><use href="#arrow"/></svg>
+                    </button>
+                    <a class="action" href="https://www.instagram.com/bellamares_apto/" target="_blank" rel="noopener noreferrer">
+                        <span class="icon"><svg fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><use href="#instagram"/></svg></span>
+                        <span class="action-text"><span class="action-title">Encontre a gente no Instagram</span><span class="action-description">@bellamares_apto · Compartilhe seus momentos</span></span>
+                        <svg class="arrow" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><use href="#arrow"/></svg>
+                    </a>
+                    <a class="action" href="pdf/guiadohospede.pdf" target="_blank" rel="noopener noreferrer">
+                        <span class="icon"><svg fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><use href="#book"/></svg></span>
+                        <span class="action-text"><span class="action-title">Guia do hóspede</span><span class="action-description">Conheça o apê e descubra nossas dicas</span></span>
+                        <svg class="arrow" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><use href="#arrow"/></svg>
+                    </a>
+                </nav>
+                <p class="closing"><svg fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><use href="#heart"/></svg> Que os seus melhores dias comecem aqui.<br>Desejamos uma excelente estadia!</p>
+            </section>
         </div>
-
-        <!-- Rodapé -->
-        <footer class="footer">
-            <p>Desejamos uma excelente estadia! <i class="fa-solid fa-heart"></i></p>
-        </footer>
-    </div>
-
-    <!-- Modal Wi-Fi -->
-    <div class="modal-overlay" id="wifiModal">
-        <div class="modal-content">
-            <div class="modal-header-icon">
-                <i class="fa-solid fa-wifi"></i>
-            </div>
-            <h3>Conexão Wi-Fi</h3>
-            <p>Toque no botão para copiar a senha da rede do apartamento:</p>
-            <p><strong>Rede:</strong> BellaMares</p>
-            
-            <div class="password-box">
-                <span class="password-text" id="wifiPassword">28404098</span>
-                <button class="btn-copy" onclick="copyPassword()">
-                    <i class="fa-regular fa-copy"></i> Copiar
-                </button>
-            </div>
-
-            <button class="btn-close" onclick="closeWifiModal()">Fechar</button>
-        </div>
-    </div>
-
-    <!-- Notificação Toast -->
-    <div class="toast" id="toast">
-        <i class="fa-solid fa-circle-check" style="color: #4ade80;"></i>
-        <span>Senha copiada com sucesso!</span>
-    </div>
-
+        <footer class="footer">Bella Mares <span>·</span> Viva leve. Viva o mar.</footer>
+    </main>
+    <dialog id="wifiModal" aria-labelledby="wifiTitle" aria-describedby="wifiDescription">
+        <div class="icon modal-icon"><svg fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><use href="#wifi"/></svg></div>
+        <h2 id="wifiTitle">Vamos conectar?</h2>
+        <p id="wifiDescription">Copie a senha e aproveite o Wi-Fi do apartamento.</p>
+        <p class="network">Rede: <strong>BellaMares</strong></p>
+        <div class="password-box"><span class="password-text" id="wifiPassword">28404098</span><button class="btn-copy" id="copyPassword" type="button" autofocus><svg fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><use href="#copy"/></svg> Copiar</button></div>
+        <p class="copy-status" id="copyStatus" role="status" aria-live="polite"></p>
+        <button type="button" class="btn-close" id="closeWifi">Tudo certo, fechar</button>
+    </dialog>
     <script>
-        // Criar bolhas dinâmicas
-        const bubblesContainer = document.getElementById('bubbles');
-        const bubbleCount = 10;
-
-        for (let i = 0; i < bubbleCount; i++) {
-            const bubble = document.createElement('div');
-            bubble.classList.add('bubble');
-            const size = Math.random() * 50 + 20;
-            bubble.style.width = `${size}px`;
-            bubble.style.height = `${size}px`;
-            bubble.style.left = `${Math.random() * 100}%`;
-            bubble.style.animationDelay = `${Math.random() * 8}s`;
-            bubble.style.animationDuration = `${Math.random() * 8 + 8}s`;
-            bubblesContainer.appendChild(bubble);
-        }
-
-        // Funções do Modal
-        function openWifiModal() {
-            document.getElementById('wifiModal').classList.add('active');
-        }
-
-        function closeWifiModal() {
-            document.getElementById('wifiModal').classList.remove('active');
-        }
-
-        document.getElementById('wifiModal').addEventListener('click', function(e) {
-            if (e.target === this) {
-                closeWifiModal();
-            }
+        const modal = document.getElementById('wifiModal');
+        const copyStatus = document.getElementById('copyStatus');
+        const copyButton = document.getElementById('copyPassword');
+        document.getElementById('openWifi').addEventListener('click', () => {
+            copyStatus.textContent = '';
+            modal.showModal();
         });
-
-        // Copiar senha com fallback seguro
-        function copyPassword() {
-            const password = document.getElementById('wifiPassword').innerText;
-            if (navigator.clipboard && window.isSecureContext) {
-                navigator.clipboard.writeText(password).then(() => {
-                    showToast();
-                }).catch(() => fallbackCopy(password));
-            } else {
-                fallbackCopy(password);
-            }
-        }
-
-        function fallbackCopy(text) {
-            const input = document.createElement('input');
-            input.value = text;
-            document.body.appendChild(input);
+        document.getElementById('closeWifi').addEventListener('click', () => modal.close());
+        modal.addEventListener('click', (event) => {
+            const bounds = modal.getBoundingClientRect();
+            if (event.target === modal && (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom)) modal.close();
+        });
+        function fallbackCopy(password) {
+            const input = document.createElement('textarea');
+            input.value = password;
+            input.setAttribute('aria-label', 'Senha para copiar');
+            input.style.cssText = 'position:fixed;opacity:0;top:0;left:0;';
+            modal.appendChild(input);
             input.select();
-            document.execCommand('copy');
-            document.body.removeChild(input);
-            showToast();
+            try { return document.execCommand('copy'); }
+            finally { input.remove(); copyButton.focus(); }
         }
-
-        function showToast() {
-            const toast = document.getElementById('toast');
-            toast.classList.add('show');
-            setTimeout(() => {
-                toast.classList.remove('show');
-            }, 3000);
-        }
+        copyButton.addEventListener('click', async () => {
+            const password = document.getElementById('wifiPassword').textContent;
+            let copied = false;
+            try {
+                if (navigator.clipboard && window.isSecureContext) {
+                    await navigator.clipboard.writeText(password);
+                    copied = true;
+                } else copied = fallbackCopy(password);
+            } catch {
+                try { copied = fallbackCopy(password); } catch { copied = false; }
+            }
+            copyStatus.textContent = copied ? 'Senha copiada! Agora é só conectar.' : 'Não foi possível copiar. Selecione a senha e copie manualmente.';
+        });
     </script>
 </body>
 </html>
